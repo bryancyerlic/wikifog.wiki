@@ -1,6 +1,22 @@
 # Changelog — Wiki.js Fork
 
-Ghi nhận tất cả thay đổi custom từ bản gốc Wiki.js v2.
+Ghi nhận tất cả thay đổi custom từ bản gốc Wiki.js v2. Phiên bản xếp theo thứ tự mới nhất trên cùng.
+
+---
+
+## [v26.10.24.1502] — 2026-10-24
+
+### Giao diện & UX
+
+- **Quick Create — tree chọn thư mục**: Bỏ `open-on-click` ở cây thư mục. Giờ bấm mũi tên để mở thư mục con (không điền Path), bấm tên thư mục để chọn nơi lưu. Tách rõ 2 hành động, tránh nhầm lẫn.
+
+### Sửa lỗi
+
+- **Setup wizard finalize**: Sửa `visibilityGroups: null` → `[]` trong `server/setup.js` (navigation mặc định) — fix lỗi finalize thất bại khi cài đặt server mới từ đầu (schema yêu cầu array).
+
+### Tài liệu
+
+- Thêm `docs/HUONG-DAN-DEPLOY-CHI-TIET.md` (deploy A-Z, nhiều sơ đồ mermaid), `docs/HUONG-DAN-SU-DUNG.md` (hướng dẫn user+admin), `docs/README.md` (index tài liệu).
 
 ---
 
@@ -26,114 +42,121 @@ Ghi nhận tất cả thay đổi custom từ bản gốc Wiki.js v2.
 
 ---
 
-## [Unreleased] — 2026-06-30
-
-### Giao diện & UX
-
-- **Admin Pages redesign**: Viết lại hoàn toàn giao diện trang Pages trong Admin. Layout card-based hiện đại lấy cảm hứng từ Browse Page — mỗi page hiện dạng card row với icon, title (link click vào edit), path, author, date, locale, tags, status chip. Hover highlight, select checkbox.
-- **Admin Pages — inline edit**: Click pencil icon chỉnh title trực tiếp, click status chip đổi approval status (approved/pending/rejected) — không cần mở page detail.
-- **Admin Pages — sort bar**: Nút toggle sort theo Title, Path, Author, Created, Updated. Mũi tên ASC/DESC rõ ràng.
-- **Admin Pages — pagination cải thiện**: Component v-pagination với page numbers, chọn items per page (10/20/50/100), label "x-y of total".
-- **Admin Pages — path prefix filter**: Text field filter theo path prefix (VD: `public/` chỉ hiện pages trong folder đó).
-- **Admin Pages — CSV export**: Nút Export CSV xuất danh sách pages hiện tại (ID, Title, Path, Locale, Author, Status, Published, Tags, Created, Updated).
-
-### Tính năng mới
-
-- **Bulk Move pages**: Dialog nhập destination path → di chuyển nhiều pages cùng lúc. GraphQL mutation `bulkMove`.
-- **Bulk Set Tags**: Dialog chọn tags + mode (Replace/Append) → gán tags hàng loạt cho pages đã chọn. GraphQL mutation `bulkSetTags`.
-- **Author Name trong Admin Pages**: Hiện tên author trực tiếp trong danh sách pages (join users table). Sort by author name.
-
-## [Unreleased] — 2026-06-28
-
-### Giao diện & UX
-
-- **Admin Sidebar thu nhỏ**: Sidebar admin có nút toggle mini-variant (thu nhỏ chỉ còn icon 68px, mở rộng 300px). State lưu localStorage. Transition mượt 0.2s.
-- **Admin Pages — filter nâng cao**: Redesign filter bar kiểu Excel — dropdown buttons compact, active filter chips summary row (close từng chip), advanced panel dạng grid (Author, Tags, 4 Date pickers). Badge đếm active filters. Nút Clear All.
-
 ## [v26.08.10.1155] — 2026-08-10
 
-### Tính năng mới
+> Phiên bản production đầu tiên — gộp toàn bộ tính năng fork đã phát triển.
 
-- **Bulk Convert Provider**: Nút "Convert Provider" trong Admin Users — chọn nhiều users → chọn target authentication provider (VD: LDAP) → convert. Tất cả pages/comments được giữ nguyên. System accounts (Guest/Admin) không thể convert. Token bị revoke để user phải đăng nhập lại.
-- **Import Page from File**: Trong Quick Create Page dialog, nút "Import from File" cho phép upload .txt/.docx/.pdf/.md/.html → tự extract nội dung + images → tạo page trực tiếp. Images trong DOCX được upload tự động thành wiki assets.
-- **System Info chi tiết**: Trang Admin System Info hiển thị CPU model/usage, RAM used/percent, Disk total/used/available với progress bars màu. Uptime. Hỗ trợ cả Windows (dev) và Linux (production).
+### Tính năng mới — Quản lý nội dung
+
+- **Admin Pages redesign**: Viết lại hoàn toàn giao diện trang Pages trong Admin. Layout card-based hiện đại — mỗi page hiện dạng card row với icon, title (link click vào edit), path, author, date, locale, tags, status chip. Hover highlight, select checkbox.
+- **Admin Pages — inline edit**: Click pencil icon chỉnh title trực tiếp, click status chip đổi approval status (approved/pending/rejected).
+- **Admin Pages — sort bar**: Sort theo Title, Path, Author, Created, Updated với mũi tên ASC/DESC.
+- **Admin Pages — pagination**: Component v-pagination, chọn items per page (10/20/50/100), label "x-y of total".
+- **Admin Pages — filter nâng cao**: Filter bar kiểu Excel — dropdown compact, active filter chips, advanced panel (Author, Tags, 4 Date pickers), badge đếm filter, nút Clear All. Filter theo path prefix.
+- **Admin Pages — CSV export**: Xuất danh sách pages (ID, Title, Path, Locale, Author, Status, Published, Tags, Created, Updated).
+- **Bulk Move pages**: Di chuyển nhiều pages cùng lúc (GraphQL `bulkMove`).
+- **Bulk Set Tags**: Gán tags hàng loạt (Replace/Append) cho pages đã chọn.
+- **Bulk Set Pending**: Chuyển status nhiều pages về pending.
+- **Author Name**: Hiện tên author trong danh sách pages, sort theo author.
+- **Soft Delete / Trash**: Xóa page → chuyển vào trash. Admin Utilities → Trash: Restore / Permanent Delete / Empty Trash.
+
+### Tính năng mới — Tạo & soạn thảo
+
+- **Quick Create Page**: Dialog đơn giản (title → auto-slug path + folder tree). Bỏ editor selector + properties dialog, vào thẳng Visual Editor.
+- **Import Page from File**: Upload .txt/.docx/.pdf/.md/.html → tự extract nội dung + images → tạo page trực tiếp. Images trong DOCX upload tự động thành wiki assets.
+- **Auto-slug path**: Focus path field → tự sinh slug từ title (bỏ dấu, lowercase, dashes).
+- **Editor: Asset link styling**: Links file hiện dạng card với icon màu (PDF đỏ, Word xanh, Excel xanh lá).
+- **Editor: Delete link button**: Nút trash đỏ trong link popup — xóa link+text 1 click.
+- **Editor: Code Block**: Enter giữ newlines đúng, bôi đen → wrap code block, double Enter thoát.
+
+### Tính năng mới — File & Media
+
+- **File Upload (mọi loại)**: Drag-drop/paste bất kỳ file vào Visual Editor. Ảnh → img, file khác → `<a class="is-asset-link">`.
+- **File Viewer**: Route `/file-viewer/*` render DOCX (mammoth.js) + XLSX (SheetJS) trực tiếp trên browser.
+- **File Preview**: Route `/preview/*` serve file inline. PDF render trong browser.
+- **File Access Control**: Per-file permissions (View Only / View+Download) cho user/group. Toggle trong Admin Security.
+- **File Permissions UI**: Nút shield trong editor toolbar → panel quản lý quyền + tạo share link.
+- **Share Links**: Route `/share/:token` — truy cập file không cần login, có thời hạn + max uses.
+- **Image Lightbox**: Click ảnh → popup fullscreen, scroll zoom (20%-500%), Escape đóng.
+- **File Attachment Cards**: File đính kèm hiển thị card (icon màu + tên + dung lượng).
+- **Filename timestamp**: Upload file thêm timestamp vào tên tránh trùng.
+
+### Tính năng mới — Workflow & Users
+
+- **Approval Workflow UI**: Chip status + nút Approve/Reject inline cùng dòng title. Dialog reject với reason.
+- **Notification page_pending**: Thông báo khi page chuyển về pending (icon clock cam).
+- **Bulk Convert Provider**: Admin Users → chọn nhiều users → convert sang provider khác (VD LDAP). Giữ nguyên pages/comments. Không convert được system accounts. Token bị revoke.
+- **User Avatar Upload**: Profile upload ảnh (resize 256x256 JPEG). Hiển thị ở nav-header + comments.
+
+### Tính năng mới — Điều hướng & Giao diện
+
+- **Browse Folder Page**: Route `/browse/<path>` — danh sách pages trong folder, có sidebar, breadcrumbs, page cards.
+- **Path Listing trên Sidebar**: Hiện như link, click navigate tới browse page. Hỗ trợ làm child trong Collapsible Group.
+- **Sidebar resizable + collapsible**: Kéo giãn/thu nhỏ sidebar trái và TOC phải. Nút toggle, state lưu localStorage.
+- **Admin Sidebar thu nhỏ**: Toggle mini-variant (68px ↔ 300px), state lưu localStorage.
+- **System Info chi tiết**: CPU model/usage, RAM, Disk, Uptime với progress bars màu. Hỗ trợ Windows + Linux.
+
+### Tính năng mới — Bình luận
+
+- **Comment Code Blocks**: Line numbers, syntax highlighting 12 ngôn ngữ, theme One Dark.
+- **Comment Avatars**: Hiện ảnh profile user (fallback initials).
+
+### Tính năng mới — Backup
+
+- **Scheduled Backup + FTP**: Job tự backup DB theo lịch (6h/12h/daily/weekly/monthly). Upload FTP. Admin UI config. Cleanup backup cũ.
+- **Backup/Restore via Docker**: `pg_dump`/`psql` chạy qua `docker exec`.
 
 ### Sửa lỗi & Cải thiện
 
-- **Search mở new tab**: Click kết quả search mở page trong tab mới thay vì cùng tab.
-- **Production mode fix**: Dockerfile tự set `"dev": false` trong package.json → không hiện banner "DEVELOPMENT VERSION".
-- **Locale cache invalidation**: Thêm build timestamp vào i18n localStorage cache key → deploy version mới tự invalidate cache cũ, không cần user xóa thủ công.
-- **Backup/Restore fix**: Thêm `postgresql-client` vào Docker image, gọi `pg_dump`/`psql` trực tiếp qua network thay vì `docker exec` (fix lỗi "spawn docker ENOENT").
-- **Migration safe**: Tất cả migrations fork dùng `hasTable`/`hasColumn` check trước khi tạo → không lỗi khi restore DB backup.
-- **Comment replyTo fix**: Bỏ `replyTo: null` trong insert khi không reply. Migration tự drop NOT NULL constraint trên cột `replyTo`.
+- **Search mở new tab**: Click kết quả search mở page trong tab mới.
+- **Production mode fix**: Dockerfile tự set `"dev": false` → không hiện banner "DEVELOPMENT VERSION".
+- **Locale cache invalidation**: Thêm build timestamp vào i18n localStorage cache key → deploy version mới tự invalidate cache.
+- **Backup/Restore fix**: Thêm `postgresql-client` vào Docker image, gọi `pg_dump`/`psql` trực tiếp qua network (fix "spawn docker ENOENT").
+- **Migration safe**: Tất cả migrations fork dùng `hasTable`/`hasColumn` check → không lỗi khi restore DB backup.
+- **Comment replyTo fix**: Bỏ `replyTo: null` khi không reply. Migration tự drop NOT NULL constraint.
 - **Convert Provider fix**: `providerId` dùng empty string thay vì null (fix jsonSchema validation).
-- **Admin Sidebar mini icons**: Đổi `v-list-item-avatar` sang `v-list-item-icon` để hiện icons khi thu gọn.
-- **Page Sidebar mini fix**: Bỏ `v-show` ẩn content + thêm CSS mini-variant hiện icons khi collapsed.
-
-## [Unreleased] — 2026-07-07
-
-### Giao diện & UX
-
-- **Sidebar resizable + collapsible**: Kéo giãn/thu nhỏ sidebar trái và TOC phải bằng handle. Nút toggle ẩn/hiện. State lưu localStorage.
-- **Image Lightbox**: Click ảnh trong bài viết → popup fullscreen, scroll zoom in/out (20%-500%), Escape đóng.
-- **File Attachment Cards**: File đính kèm hiển thị dạng card đẹp (icon màu theo loại file + tên + dung lượng). Click → mở file trực tiếp.
-- **Approval Workflow UI**: Chip status (Pending/Rejected) + nút Approve/Reject inline cùng dòng title. Dialog reject với reason. Toàn bộ text tiếng Anh.
-- **Quick Create Page**: Dialog đơn giản (title → auto-slug path + folder tree bên trái). Bỏ editor selector + properties dialog. Vào thẳng Visual Editor.
-- **Browse Folder Page**: Route `/browse/<path>` hiển thị danh sách pages trong folder — có sidebar, breadcrumbs, page cards.
-- **Path Listing trên Sidebar**: Hiện như link đơn giản, click navigate tới browse page. Hỗ trợ thêm Path Listing làm child item trong Collapsible Group.
-- **Editor: Asset link styling**: Links file trong editor hiện dạng card với icon màu (PDF đỏ, Word xanh, Excel xanh lá).
-- **Editor: Delete link button**: MutationObserver inject nút trash (đỏ) vào link popup — xóa toàn bộ link+text 1 click.
-- **Editor: Code Block improvements**: Enter giữ newlines đúng, bôi đen text → wrap code block, double Enter thoát.
-- **Access Denied pages**: Dùng template `unauthorized.pug` có sẵn với message `viewFile`/`downloadFile`.
-- **Locale cache giảm**: Client localStorage cache i18n từ 24h xuống 1h.
-- **Port đổi**: Web server chạy port 4001.
-
-### Tính năng mới
-
-- **File Upload (mọi loại)**: Drag-drop/paste bất kỳ file (PDF, DOCX, XLSX, TXT...) vào Visual Editor. Ảnh → img tag, file khác → `<a class="is-asset-link">`.
-- **File Viewer**: Route `/file-viewer/*` render DOCX (mammoth.js) + XLSX (SheetJS) trực tiếp trên browser. Toolbar hiện tên file + Download (ẩn nếu chỉ view permission).
-- **File Preview**: Route `/preview/*` serve file inline (bypass X-Frame-Options). PDF render trong browser.
-- **File Access Control**: Per-file permissions (View Only / View+Download) cho user/group cụ thể. Toggle on/off trong Admin Security. Share links có thời hạn + max uses.
-- **File Permissions UI**: Nút shield trong editor toolbar → panel hiện tất cả files + permissions. Click file → dialog quản lý quyền + tạo share link.
-- **Share Links**: Route `/share/:token` — public access file không cần login. Validate expiry/maxUses. Trang expired đẹp.
-- **Scheduled Backup + FTP**: Job tự động backup DB theo lịch (6h/12h/daily/weekly/monthly/yearly). Upload lên FTP server. Admin UI config. Cleanup backups cũ.
-- **Backup/Restore via Docker**: `pg_dump`/`psql` chạy qua `docker exec` — không cần tools trên host Windows.
-- **Soft Delete / Trash**: Xóa page → chuyển vào trash (isDeleted flag). Admin Utilities → Trash: Restore/Permanent Delete/Empty Trash.
-- **Bulk Set Pending**: Admin Pages → chọn pages → nút Pending chuyển status về pending.
-- **Notification page_pending**: Thông báo khi page chuyển về pending (icon clock cam).
-- **User Avatar Upload**: Profile page upload ảnh (resize 256x256 JPEG via sharp). Hiển thị ở nav-header + comments.
+- **Admin Sidebar mini icons**: Đổi `v-list-item-avatar` → `v-list-item-icon` để hiện icons khi thu gọn.
+- **Page Sidebar mini fix**: Bỏ `v-show` ẩn content + CSS mini-variant hiện icons khi collapsed.
+- **Access Denied pages**: Dùng template `unauthorized.pug` với message `viewFile`/`downloadFile`.
 - **Export PDF/DOCX fix**: Dùng `getPageFromDb()` để lấy authorName đúng.
-- **Auto-slug path**: Focus path field trong Properties → tự sinh slug từ title (bỏ dấu, lowercase, dashes).
-- **Filename timestamp**: Upload file thêm timestamp vào tên (`file_1782112718662.xlsx`) tránh trùng.
-- **Comment Code Blocks**: Line numbers, syntax highlighting (12 ngôn ngữ), format đẹp One Dark theme.
-- **Comment Avatars**: Hiện ảnh profile user trong comments (fallback initials).
-
-### Fixes
-
 - **sharp module**: Cài `sharp` cho Windows x64.
-- **favicon.ico missing**: Webpack dev config `emptyDirSync` xóa assets → thêm `copySync` client/static trước.
+- **favicon.ico missing**: Webpack dev thêm `copySync` client/static trước `emptyDirSync`.
 - **Path Listing không hiện**: Fix `getTree()` dùng cache khi `cache=false`. Fix path prefix strip leading `/`.
 - **Navigation pathListingConfig validation**: JSON schema cho phép `null` type.
 - **Approval cache**: Clear page cache khi approve/reject/setPending.
-- **Connection pool exhaustion**: Do nhiều hot-reload → restart DB container fix.
-- **CKEditor strip HTML**: Attachment card dùng `<a>` tag đơn giản thay vì complex div (CKEditor preserve được).
-- **Bulk Move pages**: Fix append page filename vào destination (tránh path collision). Fix giữ `localeCode` gốc khi move (không set NULL).
-- **localeCode empty**: Thêm filter `andWhereNot('pages.localeCode', '')` + fallback `'en'` cho pages bị corrupt.
-- **Default logo offline**: Đổi từ external URL sang local file để hoạt động offline.
-- **Comment code block Enter**: Fix Enter key trong `<pre>` insert `\n` đúng (walk parent chain thủ công).
-- **Comment selection to code block**: Bôi đen text → wrap code block giữ newlines (clone DOM fragment).
+- **CKEditor strip HTML**: Attachment card dùng `<a>` tag đơn giản (CKEditor preserve được).
+- **Bulk Move pages fix**: Append page filename vào destination (tránh collision). Giữ `localeCode` gốc khi move.
+- **localeCode empty**: Thêm filter `andWhereNot('pages.localeCode', '')` + fallback `'en'`.
+- **Default logo offline**: Đổi external URL sang local file để hoạt động offline.
+- **Locale cache giảm**: Client localStorage cache i18n từ 24h xuống 1h.
 
 ### Database Migrations
 
-- `2.5.204.js`: Tạo bảng `assetPermissions` + `assetShareLinks`
+- `2.5.200.js`: Bảng `commentMentions`, `notifications`, cột `replyTo` cho comments
+- `2.5.201.js`: Bảng `commentReactions`
+- `2.5.204.js`: Bảng `assetPermissions` + `assetShareLinks`
 - `2.5.205.js`: Thêm `isDeleted`, `deletedAt`, `deletedBy` vào bảng `pages`
 
 ### Cấu hình
 
-- Port: 4001 (config.yml) — production dùng port 80
-- Docker DB: PostgreSQL 15 via docker-compose.dev.yml
+- Port: 4001 (dev) / 80 (production)
+- Database: PostgreSQL 15
 - Node.js: v24 (nvm)
-- Package: basic-ftp (cho scheduled backup)
 - Logo mặc định: `/_assets/svg/logo-wikijs.svg` (local, không cần internet)
-- Locale: chỉ dùng `en` — hardcode trong tất cả operations
+- Locale: chỉ dùng `en`
 - Footer version: `vYY.MM.DD.HHmm` (cập nhật mỗi lần deploy)
+
+### Tài liệu
+
+- `docs/MIGRATION-GUIDE.md` — Hướng dẫn migrate từ Wiki.js stable sang fork
+- `docs/DEPLOY-ORACLE-LINUX-OFFLINE.md` — Deploy lên Oracle Linux không có internet
+- `docs/CONVERT-USERS-LOCAL-TO-LDAP.md` — Chuyển users từ Local sang LDAP
+
+---
+
+## Ghi chú phát triển
+
+- Mỗi khi có thay đổi mới → cập nhật file này
+- Comment trong code viết tiếng Anh
+- Tên biến/hàm/class tiếng Anh
+- File `.md` viết tiếng Việt
