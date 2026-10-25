@@ -26,7 +26,7 @@
 Hệ thống hỗ trợ 2 phương thức đăng nhập:
 
 ```mermaid
-flowchart TD
+graph TD
     Start([Truy cập /login]) --> Choose{Chọn phương thức}
     Choose -->|Tài khoản nội bộ| Local[🔑 Local<br/>Email + Mật khẩu]
     Choose -->|Tài khoản công ty| LDAP[🏢 LDAP / Active Directory]
@@ -79,7 +79,7 @@ graph TB
 ### Quy trình Quick Create (Tạo nhanh)
 
 ```mermaid
-flowchart LR
+graph LR
     A[Bấm nút ➕ New Page] --> B[Dialog Quick Create]
     B --> C[Nhập Title]
     C --> D[Path tự sinh<br/>từ Title]
@@ -117,7 +117,7 @@ Editor hỗ trợ đầy đủ: **đậm/nghiêng/gạch chân**, tiêu đề, d
 Tính năng cho phép **tạo trang từ file có sẵn** — tự động trích xuất nội dung và ảnh.
 
 ```mermaid
-flowchart TD
+graph TD
     A[Bấm ➕ New Page] --> B[Dialog Quick Create]
     B --> C[Bấm 'Import from File']
     C --> D[Chọn file<br/>.txt / .docx / .pdf / .md / .html]
@@ -154,7 +154,7 @@ flowchart TD
 ## 5. Làm việc với file đính kèm
 
 ```mermaid
-flowchart TD
+graph TD
     A[Kéo-thả / dán file<br/>vào Editor] --> B{Loại file?}
     B -->|Ảnh| C["Chèn thẻ img<br/>(hiển thị trực tiếp)"]
     B -->|File khác| D["Chèn card đính kèm<br/>(icon + tên + dung lượng)"]
@@ -176,7 +176,7 @@ flowchart TD
 Admin có thể giới hạn quyền truy cập từng file:
 
 ```mermaid
-flowchart LR
+graph LR
     A[Bấm nút 🛡️ Shield<br/>trong Editor toolbar] --> B[Panel danh sách files]
     B --> C[Chọn file]
     C --> D{Thiết lập quyền}
@@ -222,7 +222,7 @@ stateDiagram-v2
 ## 7. Bình luận & Mention
 
 ```mermaid
-flowchart TD
+graph TD
     A[Viết bình luận] --> B[Gõ @ + tên]
     B --> C[Chọn user/group<br/>từ gợi ý]
     C --> D[Đăng bình luận]
@@ -246,7 +246,7 @@ flowchart TD
 ## 8. Tìm kiếm
 
 ```mermaid
-flowchart LR
+graph LR
     A[Gõ từ khóa<br/>vào ô Search] --> B[Kết quả hiện real-time]
     B --> C[Click kết quả]
     C --> D[Mở trang trong<br/>TAB MỚI 🔗]
@@ -262,7 +262,7 @@ flowchart LR
 ## 9. Trang cá nhân & Avatar
 
 ```mermaid
-flowchart LR
+graph LR
     A[Menu tài khoản → Profile] --> B[Upload ảnh đại diện]
     B --> C[Tự resize 256x256 JPEG]
     C --> D[Hiển thị ở header<br/>+ comments]
@@ -280,7 +280,7 @@ flowchart LR
 ### 10.1. Quản lý Pages (Admin → Pages)
 
 ```mermaid
-flowchart TD
+graph TD
     A[Admin → Pages] --> B[Danh sách dạng card]
     B --> C1[🔍 Lọc nâng cao<br/>Author/Tags/Date/Path/Status]
     B --> C2[↕️ Sắp xếp<br/>Title/Path/Author/Created/Updated]
@@ -302,7 +302,7 @@ flowchart TD
 ### 10.2. Quản lý Users (Admin → Users)
 
 ```mermaid
-flowchart TD
+graph TD
     A[Admin → Users] --> B[Danh sách users]
     B --> C[☑️ Chọn nhiều users]
     C --> D[Bấm 'Convert Provider']
@@ -340,7 +340,7 @@ Progress bar đổi màu theo mức sử dụng: 🟢 bình thường → 🟡 c
 ### 10.4. Trash / Thùng rác (Admin → Utilities → Trash)
 
 ```mermaid
-flowchart LR
+graph LR
     A[Xóa page] --> B[Chuyển vào Trash<br/>soft delete]
     B --> C{Admin xử lý}
     C --> D[♻️ Restore<br/>khôi phục]
@@ -355,7 +355,7 @@ Page bị xóa chuyển vào Trash (không mất ngay) → có thể **khôi ph�
 ### 10.5. Backup tự động (Admin → Utilities → Backup)
 
 ```mermaid
-flowchart TD
+graph TD
     A[Bật Scheduled Backup] --> B[Chọn lịch<br/>6h/12h/daily/weekly/monthly]
     B --> C[Job tự chạy pg_dump]
     C --> D[Nén gzip]
@@ -375,7 +375,7 @@ flowchart TD
 ### 10.6. Cấu hình Navigation / Path Listing
 
 ```mermaid
-flowchart LR
+graph LR
     A[Admin → Navigation] --> B[Thêm item]
     B --> C1[Link]
     B --> C2[Header]
