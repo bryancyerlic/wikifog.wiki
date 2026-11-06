@@ -4,6 +4,95 @@ Ghi nhận tất cả thay đổi custom từ bản gốc Wiki.js v2. Phiên b�
 
 ---
 
+## [v26.11.06.1034] — 2026-11-06
+
+### Giao diện & UX
+
+- **Bỏ hàng nút trùng sidebar**: Trang `/support` không còn hàng nút Đặt câu hỏi / Dashboard / Câu hỏi của tôi / Tra cứu theo mã ở đầu trang (đã có trong menu sidebar).
+- **Dashboard người dùng gọn hơn**: Bỏ khối "Theo danh mục" (đã có trong sidebar). Dashboard gồm thẻ thống kê và danh sách ticket rộng toàn chiều ngang (10 câu gần nhất, nút "Xem tất cả (N)" khi còn nhiều hơn).
+
+---
+
+## [v26.11.06.1025] — 2026-11-06
+
+### Giao diện & UX
+
+- **Dashboard hiển thị câu hỏi gần đây dạng list view**: Mỗi dòng gồm tiêu đề, một đoạn nội dung (tối đa 2 dòng), mã câu hỏi, danh mục, ngày gửi và trạng thái. Áp dụng cho Dashboard người dùng (`/support/dashboard`, 6 câu gần nhất, thêm nút "Xem tất cả") và Dashboard admin (`/a/support-dashboard`). Thêm trường `excerpt` (nội dung rút gọn một dòng, tối đa 200 ký tự) vào `SupportTicket` để không phải tải toàn bộ nội dung.
+
+---
+
+## [v26.11.06.0942] — 2026-11-06
+
+### Tính năng mới
+
+- **Menu Hỏi đáp & Hỗ trợ cho người dùng**: Sidebar trang `/support` có menu riêng phía trên cây điều hướng wiki: Đặt câu hỏi, Dashboard, Câu hỏi của tôi (kèm số lượng), từng danh mục (kèm số lượng), Tra cứu theo mã, và "Quản trị Hỏi đáp" cho staff. Trang mới `/support/dashboard` (thẻ thống kê theo trạng thái, theo danh mục, câu hỏi gần đây) và `/support/tickets?type=&status=` (lọc theo danh mục/trạng thái, đồng bộ lên URL). Chỉ hiển thị câu hỏi của chính người dùng.
+- **"Câu hỏi của tôi" cho cả người chưa đăng nhập / câu hỏi ẩn danh**: mã tra cứu của các câu hỏi đã gửi hoặc đã mở xem được lưu trong localStorage của trình duyệt (`support-my-codes`, tối đa 50) rồi nạp qua query mới `support.ticketsByCodes` (public, tối đa 50 mã, mã sai bị bỏ qua). Ticket ẩn danh vẫn không gắn với tài khoản.
+
+### Sửa lỗi
+
+- **Bài bị reject vẫn hiện "Approved by"**: `rejectPage` lưu người từ chối vào cột `approvedBy` nên giao diện luôn ghi "Approved by". Nay thẻ tác giả ở `page.vue` chọn nhãn theo `approvalStatus`: `rejected` → "Rejected by" (icon đỏ), `approved` → "Approved by", `pending` → không hiển thị. Thêm key i18n `common:page.rejectedBy`.
+
+---
+
+## [v26.11.06.0919] — 2026-11-06
+
+### Tính năng mới
+
+- **Dashboard Hỏi đáp & Hỗ trợ**: Trang `/a/support-dashboard` với thẻ thống kê (tổng, Mới, Đang xử lý, Đã phản hồi, Đã đóng, quá 24h chưa phản hồi, ẩn danh), thống kê theo danh mục, biểu đồ 7 ngày gần đây, danh sách câu hỏi mới nhất. Click thẻ/danh mục/câu hỏi để chuyển thẳng tới danh sách đã lọc hoặc mở ticket. Thêm query `support.stats`.
+- **Sidebar admin theo danh mục**: Mục "Hỏi đáp & Hỗ trợ" thành nhóm mở rộng gồm Dashboard, Tất cả câu hỏi và từng danh mục (Thông tin, Quy trình, Hướng dẫn, ...). Danh sách câu hỏi lọc theo `?type=` và `?status=` trên URL, có thêm ô chọn danh mục và ô tìm theo mã/tiêu đề.
+- **Editor cho phản hồi**: Ô trả lời (admin và người gửi) dùng editor Markdown có toolbar (in đậm/nghiêng, code, khối mã, danh sách, trích dẫn, liên kết), xem trước, Ctrl+Enter để gửi. Phản hồi hiển thị đã render Markdown (HTML thô bị escape, ảnh bị chặn).
+- **Sửa phản hồi**: Admin sửa được phản hồi của đội hỗ trợ, người gửi (qua mã tra cứu) sửa được phản hồi của chính mình, hiển thị "(đã chỉnh sửa)". Thêm migration `2.5.207.js` (cột `editedAt`), mutation `editReply`, `editReplyByCode`.
+
+### Giao diện & UX
+
+- **Ô trả lời tự giãn**: Ô trả lời trong admin tự tăng chiều cao theo số dòng (tối đa 280px rồi cuộn), nằm dưới vùng trao đổi thay vì cạnh nút.
+- **Nút Browse by tag**: Bỏ khỏi thanh header, chuyển vào menu tài khoản (avatar).
+
+### Sửa lỗi
+
+- **Ẩn danh triệt để**: Phản hồi tiếp theo của người gửi trên ticket ẩn danh không còn lưu `authorId` dù đang đăng nhập.
+
+---
+
+## [v26.10.30.1547] — 2026-10-30
+
+### Tính năng mới
+
+- **Thông báo trong wiki cho câu hỏi hỗ trợ mới**: Ngoài email, khi có câu hỏi mới ở kênh Hỏi đáp & Hỗ trợ, hệ thống tạo thông báo (chuông) trong wiki cho thành viên các nhóm được cấu hình (mặc định Administrators, chọn thêm nhóm khác được). Click thông báo → mở thẳng trang admin Hỏi đáp và tự động bung chi tiết ticket đó (`/a/support?ticket=<id>`). Thêm config `notifyInApp`/`notifyGroups`, type thông báo `support_new` mang `ticketId`/`ticketCode`.
+
+### Giao diện & UX
+
+- **Hỏi đáp & Hỗ trợ — nút ẩn danh**: Form gửi câu hỏi thêm checkbox "Gửi ẩn danh" — khi tích thì không lưu/không hiển thị danh tính người gửi, kể cả khi đang đăng nhập (trước đây user đăng nhập luôn bị gán tên).
+- **Menu admin**: Dời "Hỏi đáp & Hỗ trợ" và "Approval Email" lên đầu, ngay dưới Dashboard.
+- **Quick Create — cây chọn thư mục mượt hơn (sửa dứt điểm)**: Bỏ `activatable` của treeview (gây tranh chấp click), click toàn bộ dòng để chọn, so khớp theo `path` thay vì tham chiếu object (hết lệch sau lazy-load), highlight + hover mượt. Khắc phục lỗi "lúc chọn được lúc không".
+
+---
+
+## [v26.10.29.0908] — 2026-10-29
+
+### Tính năng mới
+
+- **Kênh Hỏi đáp & Hỗ trợ (Q&A/Support)**: Kênh tiếp nhận và trả lời câu hỏi hoàn toàn trong wiki. Người dùng gửi câu hỏi qua form `/support` (loại câu hỏi nhiều lựa chọn, tiêu đề, nội dung chi tiết, hệ thống liên quan, đính kèm file ≤10MB). Hỗ trợ **gửi ẩn danh** (không điền liên hệ → không lưu/không hiển thị người gửi), kèm **mã tra cứu** (SP-XXXXXXXX) để theo dõi lại. Luồng trao đổi 2 chiều (staff trả lời, người gửi phản hồi tiếp). Trang admin `/a/support` quản lý toàn bộ ticket (lọc trạng thái, xem chi tiết, trả lời, đổi trạng thái). Gửi email cho team khi có câu hỏi mới và cho người gửi khi được phản hồi (tùy chỉnh). Thêm migration `2.5.206.js` (bảng `supportTickets`, `supportTicketReplies`), models, GraphQL `support` query/mutation, controller upload/download file ẩn danh, `support-page.vue`, `admin-support.vue`, `supportMailer.js`.
+- **Hiển thị log tác giả & người duyệt trên bài viết**: Sidebar bài viết hiển thị thêm **Người tạo** (creator) và **Người duyệt** (approver) + thời gian duyệt, bên cạnh "Last edited by". Dữ liệu `creatorName`/`approverName`/`approvedAt` được thêm vào query DB, cache schema, pug view và props `page.vue`.
+
+### Giao diện & UX
+
+- **Chỉnh màu bảng trong trình soạn thảo**: Bật `TableProperties` + `TableCellProperties` cho CKEditor — cho phép đặt màu nền và màu viền cho cả bảng lẫn từng ô, kèm bảng màu gợi ý. CSS đảm bảo màu người dùng chọn hiển thị đúng cả trong editor lẫn trang xem bài.
+
+---
+
+## [v26.10.26.1623] — 2026-10-26
+
+### Tính năng mới
+
+- **Email thông báo quy trình duyệt bài**: Hệ thống tự gửi email theo 3 sự kiện: (1) bài mới chờ duyệt → gửi người duyệt, CC người gửi; (2) bài được duyệt → gửi toàn team + người gửi; (3) bài bị từ chối → gửi người gửi. Cấu hình tùy chỉnh tại Admin → Approval Email (bật/tắt, danh sách email người duyệt, email toàn team, bật/tắt thông báo team/người gửi). Thêm `server/helpers/approvalMailer.js`, template `approval-notification.html`, GraphQL `approval` query/mutation, trang `admin-approval.vue`.
+
+### Giao diện & UX
+
+- **Quick Create tree mượt hơn**: Click toàn bộ row để chọn thư mục (không chỉ text), highlight folder đang chọn + icon check, hiển thị "Save location" rõ ràng, hover feedback, transition mượt.
+
+---
+
 ## [v26.10.24.1502] — 2026-10-24
 
 ### Giao diện & UX
