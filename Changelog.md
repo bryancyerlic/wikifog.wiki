@@ -4,6 +4,44 @@ Ghi nhận tất cả thay đổi custom từ bản gốc Wiki.js v2. Phiên b�
 
 ---
 
+## [v26.12.02.1525] — 2026-12-02
+### Sửa lỗi
+- **Mention trong comment lúc là link lúc là chữ thường**: nguyên nhân là `server/helpers/mentionParser.js` dùng regex tham lam cho phép tên có khoảng trắng, nên `@User2 hi` bị đọc thành tên "User2 hi" (không tồn tại) và để nguyên chữ thường; chỉ khi mention nằm cuối dòng/cuối comment mới thành link. Ngoài ra sửa comment (`update`) không xử lý mention nên mất link. Parser mới thử các tiền tố theo ranh giới từ (tối đa 5 từ), tra DB một lần và lấy tên khớp dài nhất; hỗ trợ tên có dấu cách/Unicode, không phân biệt hoa thường, bỏ qua mention trong code. Mention được render bằng plugin markdown-it (HTML luôn tắt, escape tên) thay vì chèn HTML thô.
+### Tính năng
+- **Popup thông tin user khi click mention**: click (hoặc Enter/Space) vào `@user` trong comment mở popup gồm avatar, tên, chức danh, địa điểm, ngày tham gia. GraphQL mới `comments.mentionUser(id)` (`@auth` read:comments, rate limit 60/phút) chỉ trả `id, name, jobTitle, location, createdAt`, không trả email. User không tồn tại/Guest/không hoạt động → popup "Không tìm thấy". Hỗ trợ giao diện sáng/tối và màn hình nhỏ.
+- **Siết quyền popup**: `comments.mentionUser` trả `null` cho khách/chưa đăng nhập và chỉ trả user thực sự xuất hiện trong một comment (là tác giả, được mention hoặc tên xuất hiện dạng `@tên`), để không dò danh bạ theo id. Popup bỏ kết quả cũ khi click liên tiếp và tự đóng khi cuộn trang.
+- Comment cũ chưa có markup mention được render lại khi tải danh sách (không ghi DB). Không đổi schema cache trang, không cần xóa `data/cache`.
+---
+
+## [v26.12.02.1447] — 2026-12-02
+### Cải tiến
+- **Admin > Pages mở thẳng bài viết**: click tiêu đề bài trong `admin-pages.vue` mở URL bài viết (`/en/<path>`) ở tab mới thay vì màn hình Page Detail. Thêm nút icon bánh răng cạnh nút sửa tiêu đề để vào Page Detail khi cần. Checkbox, sửa tiêu đề/trạng thái inline và bulk action không bị ảnh hưởng.
+- **Nút duyệt bài tiếng Anh**: hai nút trên thanh duyệt ở `page.vue` đổi nhãn thành "Approve" và "Reject". Các nhãn khác (dialog từ chối, lịch sử, gửi lại) giữ nguyên. Không đổi quyền/API.
+---
+## [v26.12.02.1236] — 2026-12-02
+### Cải tiến
+- **Giao diện duyệt bài (Approval UI)**: thiết kế lại trạng thái, Duyệt/Từ chối, Gửi lại, lịch sử duyệt trong page.vue. Trạng thái dạng pill (Chờ duyệt / Bị từ chối), thanh hành động bo tròn kèm lý do từ chối, nút lịch sử dạng icon, dialog từ chối và lịch sử (timeline) mới, thông báo cho Member đồng bộ style. Chỉ đổi giao diện, không đổi quyền/API.
+
+---
+## [v26.12.01.1700] — 2026-12-01
+### Tính năng mới
+- **Member xem bài đang pending**: Người dùng đã đăng nhập (không phải Guest) xem được bài `pending`, kèm banner cảnh báo "Bài viết chưa hoàn chỉnh, thông tin có thể không chính xác". Bài `rejected` vẫn chỉ author/creator/người duyệt xem được.
+- **Lý do reject bắt buộc**: Server từ chối `reject`/`bulkReject` khi lý do rỗng hoặc chỉ có khoảng trắng; người viết bài thấy lý do trên bài, trong thông báo và trong lịch sử.
+- **Gửi lại để duyệt**: Người tạo bài `rejected` bấm "Gửi lại để duyệt" (mutation `pages.requestPending`) để chuyển về `pending`; người duyệt nhận thông báo `page_resubmitted` (in-app + email).
+- **Lịch sử duyệt**: Bảng `pageApprovalHistory` (migration `2.5.209.js`) ghi thời gian + người thao tác + hành động (submitted, auto_approved, approved, rejected, resubmitted, set_pending, edited_pending). Xem qua dialog "Lịch sử duyệt" trên bài (approver, admin, người tạo) và khối "Nhật ký duyệt bài" ở `/a/approval`.
+- **Công tắc cấu hình trong admin**: `/a/approval` thêm công tắc tổng và 5 công tắc con (Member xem pending, bắt buộc lý do reject, cho phép gửi lại, ghi lịch sử, thông báo khi gửi lại). Mặc định bật; tắt công tắc tổng để quay về hành vi cũ.
+- **Refactor**: Logic quyền xem theo trạng thái duyệt gom vào `server/helpers/approvalConfig.js`.
+---
+## [v26.11.06.1152] — 2026-11-06
+
+### Tính năng mới
+
+- **Người dùng xem câu hỏi của nhau**: Người đã đăng nhập xem được câu hỏi của mọi người ở Dashboard (tab "Tất cả câu hỏi" / "Của tôi"), trang mới `/support/all` (tìm kiếm, lọc theo danh mục và trạng thái, phân trang 15 dòng) và trang xem chi tiết chỉ đọc `/support/q/<id>` (câu hỏi + trao đổi, không có ô trả lời). Sidebar thêm mục "Tất cả câu hỏi".
+- **Riêng tư**: Danh sách chung KHÔNG trả về mã tra cứu (mã này dùng để trả lời/sửa phản hồi nên là "chìa khóa"), người gửi, thông tin liên hệ, cờ ẩn danh và file đính kèm. Phản hồi chỉ hiện nhãn chung "Đội hỗ trợ" / "Người gửi". Khách chưa đăng nhập không xem được. Query mới `support.publicTickets`, `support.publicTicket`.
+- **Admin kiểm soát hiển thị**: Cài đặt "Người dùng được xem câu hỏi của nhau" trong `/a/support` → Cấu hình: Tất cả (mặc định) / Chỉ câu đã được phản hồi / Tắt. Từng ticket có thể "Ẩn khỏi danh sách chung" (công tắc trong chi tiết ticket, biểu tượng mắt gạch ở danh sách). Thêm migration `2.5.208.js` (cột `isHidden`) và mutation `setTicketHidden`.
+
+---
+
 ## [v26.11.06.1034] — 2026-11-06
 
 ### Giao diện & UX
